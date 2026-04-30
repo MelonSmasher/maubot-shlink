@@ -1,0 +1,28 @@
+# Base URL of your Shlink instance (no trailing slash). The plugin POSTs
+# to {shlink_url}/rest/v3/short-urls. Shlink also serves the resulting
+# short links from this same origin.
+# Example: https://l.foo.bar
+shlink_url: ""
+
+# Shlink API key. Generate one in the Shlink admin UI or via:
+#   shlink api-key:generate
+# Treat as a secret -- it lets the holder create/delete any short URL.
+api_key: ""
+
+# Optional: pin all short URLs to a specific Shlink-managed domain.
+# Useful if Shlink serves multiple domains. Leave empty for the default.
+default_domain: ""
+
+# Optional: tags applied to every short URL the bot creates. Helps you
+# distinguish bot-created URLs from manually-created ones in the Shlink UI.
+default_tags:
+  - matrix-bot
+
+# If true, Shlink returns the existing short URL when the same long URL
+# has already been shortened (instead of creating a duplicate).
+find_if_exists: true
+
+# Optional ACL: list of Matrix user IDs allowed to use !short. Empty list
+# = anyone in a room with the bot. Recommended to lock this down -- short
+# URLs persist in your Shlink instance and consume the namespace.
+allowed_users: []
